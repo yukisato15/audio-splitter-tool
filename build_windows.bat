@@ -3,24 +3,32 @@ setlocal
 
 cd /d "%~dp0"
 
-set "PYTHON_BIN=python"
 set "APP_NAME=音声自動分割ツール"
 set "SPEC_FILE=%~dp0音声自動分割ツール_windows.spec"
+set "PYTHON_CMD="
 
-where %PYTHON_BIN% >nul 2>nul
-if errorlevel 1 (
-    echo Python not found in PATH.
-    echo Install Python 3.11 and enable "Add python.exe to PATH".
+py -3.11 -c "import sys" >nul 2>nul
+if not errorlevel 1 (
+    set "PYTHON_CMD=py -3.11"
+)
+
+if not defined PYTHON_CMD (
+    where python >nul 2>nul
+    if not errorlevel 1 (
+        python -c "import sys; assert sys.version_info[:2] == (3, 11), 'Python 3.11 required'" >nul 2>nul
+        if not errorlevel 1 (
+            set "PYTHON_CMD=python"
+        )
+    )
+)
+
+if not defined PYTHON_CMD (
+    echo Python 3.11 not found.
+    echo Install Python 3.11, and enable either the py launcher or Add python.exe to PATH.
     exit /b 1
 )
 
-%PYTHON_BIN% -c "import sys; assert sys.version_info[:2] == (3, 11), 'Python 3.11 required'"
-if errorlevel 1 (
-    echo Python 3.11 is required.
-    exit /b 1
-)
-
-%PYTHON_BIN% -c "import PyInstaller" >nul 2>nul
+call %PYTHON_CMD% -c "import PyInstaller" >nul 2>nul
 if errorlevel 1 (
     echo PyInstaller is not installed.
     echo Run: py -3.11 -m pip install -r requirements.txt pyinstaller
@@ -30,7 +38,7 @@ if errorlevel 1 (
 if exist build rmdir /s /q build
 if exist dist rmdir /s /q dist
 
-%PYTHON_BIN% -m PyInstaller --noconfirm "%SPEC_FILE%"
+call %PYTHON_CMD% -m PyInstaller --noconfirm "%SPEC_FILE%"
 if errorlevel 1 (
     echo Build failed.
     exit /b 1

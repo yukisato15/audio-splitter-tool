@@ -46,13 +46,35 @@ dist/音声自動分割ツール.app
 - `ffmpeg` をインストールして PATH を通す
 - Visual C++ 再頒布可能パッケージが必要になる場合あり
 
+### 0. 先に入れておくもの
+
+Python 3.11:
+- 公式インストーラで `Add python.exe to PATH` を有効にする
+- もしくは `py` ランチャーが使える状態にする
+
+`ffmpeg`:
+- `winget` が使えるならこれが最短です
+
+```bat
+winget install Gyan.FFmpeg
+```
+
+インストール後の確認:
+
+```bat
+ffmpeg -version
+ffprobe -version
+```
+
+どちらも通らない場合は、Windows を再起動するか、新しいターミナルを開き直してください。
+
 ### 1. ソース取得
 
 GitHub を使う場合:
 
 ```bat
-git clone <repo-url>
-cd <repo-folder>
+git clone https://github.com/yukisato15/audio-splitter-tool.git
+cd audio-splitter-tool
 ```
 
 Zip を使う場合:
@@ -63,6 +85,13 @@ Zip を使う場合:
 ```bat
 py -3.11 -m pip install -r requirements.txt
 py -3.11 -m pip install pyinstaller
+```
+
+`py -3.11` が使えない場合:
+
+```bat
+python -m pip install -r requirements.txt
+python -m pip install pyinstaller
 ```
 
 ### 3. ビルド
@@ -84,6 +113,19 @@ dist\音声自動分割ツール\音声自動分割ツール.exe
 ```bat
 py -3.11 app.py
 ```
+
+`py -3.11` が使えない場合:
+
+```bat
+python app.py
+```
+
+## Windows 初回確認の順番
+
+1. `ffmpeg -version` と `ffprobe -version` が通ることを確認
+2. `py -3.11 app.py` でソース起動確認
+3. 問題なければ `build_windows.bat`
+4. `dist\音声自動分割ツール\音声自動分割ツール.exe` を起動
 
 ## ffmpeg について
 
