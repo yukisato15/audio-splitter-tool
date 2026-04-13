@@ -26,9 +26,11 @@ for package in [
 ]:
     datas += collect_data_files(package)
 
+datas.append(("ffmpeg/bin/ffmpeg.exe", "ffmpeg/bin"))
+datas.append(("ffmpeg/bin/ffprobe.exe", "ffmpeg/bin"))
+
 binaries = []
 for package in [
-    "webrtcvad",
     "ctranslate2",
     "onnxruntime",
     "av",
@@ -42,7 +44,7 @@ a = Analysis(
     binaries=binaries,
     datas=datas,
     hiddenimports=hiddenimports,
-    hookspath=[],
+    hookspath=['.'],
     hooksconfig={},
     runtime_hooks=[],
     excludes=[],
@@ -55,6 +57,8 @@ pyz = PYZ(a.pure)
 exe = EXE(
     pyz,
     a.scripts,
+    a.binaries,
+    a.datas,
     [],
     name="音声自動分割ツール",
     debug=False,
@@ -64,16 +68,5 @@ exe = EXE(
     upx_exclude=[],
     runtime_tmpdir=None,
     console=False,
-    exclude_binaries=True,
     disable_windowed_traceback=False,
-)
-
-coll = COLLECT(
-    exe,
-    a.binaries,
-    a.datas,
-    strip=False,
-    upx=True,
-    upx_exclude=[],
-    name="音声自動分割ツール",
 )

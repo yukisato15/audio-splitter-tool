@@ -15,8 +15,8 @@ pyinstaller>=6.0.0
 # VAD（Voice Activity Detection）
 # C コンパイラが必要な場合があります。
 # ビルドエラーが出る場合は下の webrtcvad-wheels を使用してください。
-webrtcvad>=2.0.10
-# webrtcvad-wheels>=2.0.10.post1  # ← ビルド不要のプリビルド版（代替）
+# webrtcvad>=2.0.10
+webrtcvad-wheels>=2.0.10.post1  # ← ビルド不要のプリビルド版（代替）
 
 # ──────────────────────────────────────────────
 # ffmpeg（pip ではなく別途インストールが必要）

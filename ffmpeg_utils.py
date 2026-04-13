@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import shutil
+import sys
 from typing import Optional
 
 
@@ -20,6 +21,12 @@ COMMON_FFMPEG_PATHS = (
 
 
 def locate_ffmpeg() -> Optional[str]:
+    # PyInstaller bundled ffmpeg
+    if hasattr(sys, '_MEIPASS'):
+        candidate = os.path.join(sys._MEIPASS, "ffmpeg", "bin", "ffmpeg.exe")
+        if os.path.isfile(candidate):
+            return candidate
+
     ffmpeg_path = shutil.which("ffmpeg")
     if ffmpeg_path:
         return ffmpeg_path
@@ -32,6 +39,12 @@ def locate_ffmpeg() -> Optional[str]:
 
 
 def locate_ffprobe(ffmpeg_path: Optional[str] = None) -> Optional[str]:
+    # PyInstaller bundled ffprobe
+    if hasattr(sys, '_MEIPASS'):
+        candidate = os.path.join(sys._MEIPASS, "ffmpeg", "bin", "ffprobe.exe")
+        if os.path.isfile(candidate):
+            return candidate
+
     ffprobe_path = shutil.which("ffprobe")
     if ffprobe_path:
         return ffprobe_path
