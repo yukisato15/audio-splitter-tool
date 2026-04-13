@@ -1,0 +1,15 @@
+.DS_Store
+
+.claude/
+__pycache__/
+*.pyc
+
+build/
+dist/
+
+out/
+process.log
+segments.json
+
+新規録音 268テスト.m4a
+新規録音 268テスト/
